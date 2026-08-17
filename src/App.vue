@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import Refine from './components/Refine.vue'
+import Thesaurus from './components/Thesaurus.vue'
+import FillInTheBlank from './components/FillInTheBlank.vue'
 
 const active = ref('fitb')
 </script>
@@ -7,7 +10,7 @@ const active = ref('fitb')
 <template>
   <div class="container">
     <header>
-      <h1 class="text-center">English Grinding</h1>
+      <h1 class="text-center text-3xl font-bold">English Grinding</h1>
       <nav class="menu">
         <ul>
           <li>
@@ -23,7 +26,9 @@ const active = ref('fitb')
       </nav>
     </header>
     <div class="square">
-      <div class="input"></div>
+      <Refine v-if="active == 'refine'"></Refine>
+      <FillInTheBlank v-else-if="active == 'fitb'"></FillInTheBlank>
+      <Thesaurus v-else-if="active == 'thesaurus'"></Thesaurus>
     </div>
   </div>
 </template>
@@ -63,6 +68,7 @@ header {
   min-height: 200px;
   background-color: white;
   border-radius: 1rem;
+  padding: 0.9rem;
   border: 1px solid #ddd;
   box-shadow: 0 5px 20px #7e8b958a;
 }
@@ -84,5 +90,18 @@ a:hover {
 a.active {
   color: var(--link-color);
   font-weight: bold;
+}
+.main-textarea {
+  resize: none;
+  border: none;
+  border-radius: 0.8rem;
+  width: 100%;
+  height: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+}
+.main-textarea:focus {
+  border: none;
+  outline: none;
 }
 </style>

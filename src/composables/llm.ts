@@ -1,6 +1,6 @@
 const OPENAI_ENDPOINT = import.meta.env.VITE_OPENAI_ENDPOINT
 const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY
-const LLM_MODEL = 'gpt-4o-mini'
+const LLM_MODEL = 'openai/gpt-5.6-luna'
 
 export interface FillInTheBlankOption {
   word: string
@@ -16,6 +16,15 @@ export interface FillInTheBlankResult {
   originalText: string
   suggestedText: string
   underscores: FillInTheBlankUnderscore[]
+}
+
+export interface RefineOption {
+  text: string
+  explanation: string
+}
+
+export interface RefineResult {
+  options: RefineOption[]
 }
 
 const chatCompletionsUrl = () => {
@@ -50,7 +59,7 @@ const useLLM = () => {
           {
             role: 'system',
             content: [
-              'You fill in the blanks of English sentences.',
+              'Fill in the blanks in the sentences. Respond with the language of the input text.',
               'The user provides text that contains blanks marked with underscores (e.g. ________). Give me multiple options for each underscore.',
               'Respond with a JSON object matching exactly this shape:',
               JSON.stringify({
@@ -83,7 +92,71 @@ const useLLM = () => {
     return JSON.parse(content) as FillInTheBlankResult
   }
 
-  return { generateFillInTheBlank }
+  const refine = async (
+    text: string,
+    styleName: string,
+    styleDescription: string,
+  ): Promise<RefineResult> => {
+    if (!OPENAI_API_KEY) {
+      throw new Error('OPENAI_API_KEY is not configured')
+    }
+
+    const response = await fetch(chatCompletionsUrl(), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: LLM_MODEL,
+        temperature: 0.8,
+        response_format: { type: 'json_object' },
+        messages: [
+          {
+            role: 'system',
+            content: [
+              'You are a professional writing coach and copy-editor.',
+              'Your task is to "refine" a given text by rewriting it in a requested style, while preserving its original language, meaning, and intent.',
+              'Follow these rules strictly:',
+              '1. Detect the language of the input text and write ALL output in that exact same language. For example, Indonesian input must produce Indonesian output, and English input must produce English output. Never translate into another language.',
+              '2. Preserve the core meaning, facts, and intent. Do not add new facts or drop key details.',
+              '3. Rewrite the text so it convincingly matches the requested style.',
+              '4. Provide between 3 and 5 distinct rewrite options. Make them genuinely different in wording, sentence structure, and rhythm, not minor variations of the same sentence.',
+              '5. For each option, give a short explanation of the stylistic choices you made.',
+              'Respond with ONLY a JSON object (no prose, no markdown) matching exactly this shape:',
+              JSON.stringify({
+                options: [{ text: 'the refined text', explanation: 'a short note on the changes' }],
+              }),
+            ].join('\n'),
+          },
+          {
+            role: 'user',
+            content: [
+              `Requested style: ${styleName}`,
+              `Style description: ${styleDescription}`,
+              '',
+              'Original text:',
+              text,
+            ].join('\n'),
+          },
+        ],
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`LLM request failed: ${response.status} ${await response.text()}`)
+    }
+
+    const data = await response.json()
+    const content: string | undefined = data.choices?.[0]?.message?.content
+    if (!content) {
+      throw new Error('LLM returned no content')
+    }
+
+    return JSON.parse(content) as RefineResult
+  }
+
+  return { generateFillInTheBlank, refine }
 }
 
 export default useLLM

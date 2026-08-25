@@ -8,19 +8,25 @@ const active = ref('fitb')
 </script>
 
 <template>
-  <div class="container">
+  <div class="container px-3">
     <header>
       <h1 class="text-center text-3xl font-bold">English Grinding</h1>
       <nav class="menu">
         <ul>
           <li>
-            <a href="#" :class="active == 'refine' ? 'active' : ''">Refine</a>
+            <a href="#" @click="active = 'refine'" :class="active == 'refine' ? 'active' : ''"
+              >Refine</a
+            >
           </li>
           <li>
-            <a href="#" :class="active == 'fitb' ? 'active' : ''">Fill in the blank</a>
+            <a href="#" @click="active = 'fitb'" :class="active == 'fitb' ? 'active' : ''"
+              >Fill in the blank</a
+            >
           </li>
           <li>
-            <a href="#" :class="active == 'thesaurus' ? 'active' : ''">Thesaurus</a>
+            <a href="#" @click="active = 'thesaurus'" :class="active == 'thesaurus' ? 'active' : ''"
+              >Thesaurus</a
+            >
           </li>
         </ul>
       </nav>

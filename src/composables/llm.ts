@@ -1,6 +1,6 @@
 const OPENAI_ENDPOINT = import.meta.env.VITE_OPENAI_ENDPOINT
 const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY
-const LLM_MODEL = 'openai/gpt-5.6-luna'
+const LLM_MODEL = 'stealth/ox-alpha'
 
 export interface FillInTheBlankOption {
   word: string
@@ -43,7 +43,6 @@ const useLLM = () => {
     if (!OPENAI_API_KEY) {
       throw new Error('OPENAI_API_KEY is not configured')
     }
-    console.log(OPENAI_API_KEY)
 
     const response = await fetch(chatCompletionsUrl(), {
       method: 'POST',
@@ -110,6 +109,7 @@ const useLLM = () => {
       body: JSON.stringify({
         model: LLM_MODEL,
         temperature: 0.8,
+        max_tokens: 4096,
         response_format: { type: 'json_object' },
         messages: [
           {

@@ -1,0 +1,440 @@
+{
+  "categories": [
+    {
+      "name": "formal",
+      "description": "Polished, professional language suitable for official or business contexts, avoiding contractions and slang."
+    },
+    {
+      "name": "casual",
+      "description": "Relaxed, everyday language as if speaking to a friend, with contractions and simple phrasing."
+    },
+    {
+      "name": "playful",
+      "description": "Lighthearted and fun tone, using wit, teasing, or lively word choices."
+    },
+    {
+      "name": "novel",
+      "description": "Literary, story-like prose with rich description and narrative flow, as found in fiction."
+    },
+    {
+      "name": "slang",
+      "description": "Informal vocabulary and expressions popular in casual speech, often specific to a culture or generation."
+    },
+    {
+      "name": "IELTS Band 8",
+      "description": "Suitable for IELTS writing band 8"
+    },
+    {
+      "name": "IELTS Band 9",
+      "description": "Suitable for IELTS writing band 9"
+    },
+    {
+      "name": "polite",
+      "description": "Courteous and respectful phrasing that softens requests and acknowledges the reader."
+    },
+    {
+      "name": "explicit",
+      "description": "Direct, unfiltered language that states things plainly without euphemism, including mature content if relevant."
+    },
+    {
+      "name": "concise",
+      "description": "Stripped down to the essential words, removing filler and redundancy."
+    },
+    {
+      "name": "verbose",
+      "description": "Elaborated with extra detail, context, and descriptive language."
+    },
+    {
+      "name": "friendly",
+      "description": "Warm and approachable, making the reader feel comfortable and welcomed."
+    },
+    {
+      "name": "professional",
+      "description": "Businesslike tone suited for workplace communication, balancing clarity and courtesy."
+    },
+    {
+      "name": "academic",
+      "description": "Scholarly tone with precise terminology, citations style, and objective phrasing."
+    },
+    {
+      "name": "technical",
+      "description": "Precise, jargon-appropriate language aimed at experts or practitioners in a field."
+    },
+    {
+      "name": "conversational",
+      "description": "Natural, spoken-style phrasing that mimics real dialogue."
+    },
+    {
+      "name": "persuasive",
+      "description": "Convincing tone designed to influence the reader's opinion or action."
+    },
+    {
+      "name": "assertive",
+      "description": "Confident and direct, stating points firmly without hedging."
+    },
+    {
+      "name": "diplomatic",
+      "description": "Tactful phrasing that avoids offense while still communicating the point."
+    },
+    {
+      "name": "humorous",
+      "description": "Comedic tone intended to amuse, using jokes, irony, or exaggeration."
+    },
+    {
+      "name": "sarcastic",
+      "description": "Dry, mocking tone that says the opposite of what is meant for ironic effect."
+    },
+    {
+      "name": "witty",
+      "description": "Clever and quick, using wordplay or sharp observations."
+    },
+    {
+      "name": "empathetic",
+      "description": "Compassionate tone that acknowledges and validates the reader's feelings."
+    },
+    {
+      "name": "encouraging",
+      "description": "Supportive and motivating language that uplifts the reader."
+    },
+    {
+      "name": "inspirational",
+      "description": "Uplifting tone meant to motivate action or hope, often using vivid, aspirational language."
+    },
+    {
+      "name": "authoritative",
+      "description": "Commanding and confident, projecting expertise and control."
+    },
+    {
+      "name": "neutral",
+      "description": "Objective and balanced, avoiding emotional or biased language."
+    },
+    {
+      "name": "objective",
+      "description": "Fact-based and impartial, presenting information without personal opinion."
+    },
+    {
+      "name": "subjective",
+      "description": "Personal and opinion-driven, reflecting the writer's own views and feelings."
+    },
+    {
+      "name": "romantic",
+      "description": "Tender, affectionate language evoking love or intimacy."
+    },
+    {
+      "name": "poetic",
+      "description": "Lyrical and rhythmic language rich in imagery and metaphor."
+    },
+    {
+      "name": "dramatic",
+      "description": "Intense and emotionally heightened, emphasizing tension or stakes."
+    },
+    {
+      "name": "minimalist",
+      "description": "Sparse and simple, using as few words as possible to convey meaning."
+    },
+    {
+      "name": "elaborate",
+      "description": "Richly detailed and ornate, expanding on ideas with depth."
+    },
+    {
+      "name": "blunt",
+      "description": "Straightforward and to the point, without softening the message."
+    },
+    {
+      "name": "gentle",
+      "description": "Soft, kind phrasing that eases the impact of the message."
+    },
+    {
+      "name": "urgent",
+      "description": "Tone conveying immediacy and importance, prompting quick action."
+    },
+    {
+      "name": "calm",
+      "description": "Soothing and even-tempered, avoiding alarm or excitement."
+    },
+    {
+      "name": "enthusiastic",
+      "description": "Energetic and excited, expressing strong positive feeling."
+    },
+    {
+      "name": "sincere",
+      "description": "Genuine and heartfelt, free of exaggeration or irony."
+    },
+    {
+      "name": "formal_academic",
+      "description": "Highly structured academic tone used in research papers and theses."
+    },
+    {
+      "name": "legal",
+      "description": "Precise, contractual language typical of legal documents and terms."
+    },
+    {
+      "name": "journalistic",
+      "description": "Clear, factual reporting style following news-writing conventions."
+    },
+    {
+      "name": "storytelling",
+      "description": "Narrative-driven tone that builds a scene or arc, drawing the reader in."
+    },
+    {
+      "name": "childlike",
+      "description": "Simple, innocent phrasing as if written by or for a child."
+    },
+    {
+      "name": "professional_email",
+      "description": "Structured, courteous tone appropriate for workplace email correspondence."
+    },
+    {
+      "name": "marketing",
+      "description": "Persuasive, benefit-focused language designed to sell or promote."
+    },
+    {
+      "name": "sales",
+      "description": "Confident, closing-oriented tone aimed at converting interest into action."
+    },
+    {
+      "name": "clickbait",
+      "description": "Attention-grabbing, curiosity-inducing phrasing meant to drive clicks."
+    },
+    {
+      "name": "satirical",
+      "description": "Mocking or critical tone using irony and exaggeration to expose flaws."
+    },
+    {
+      "name": "ironic",
+      "description": "Saying one thing while implying another, often for humorous contrast."
+    },
+    {
+      "name": "whimsical",
+      "description": "Playfully fanciful and imaginative, with a light, dreamy quality."
+    },
+    {
+      "name": "nostalgic",
+      "description": "Wistful tone evoking fond memories of the past."
+    },
+    {
+      "name": "melancholic",
+      "description": "Sad, reflective tone tinged with quiet sorrow."
+    },
+    {
+      "name": "optimistic",
+      "description": "Hopeful and positive, focusing on good outcomes."
+    },
+    {
+      "name": "pessimistic",
+      "description": "Doubtful or negative, emphasizing potential downsides."
+    },
+    {
+      "name": "confident",
+      "description": "Self-assured tone that projects certainty and competence."
+    },
+    {
+      "name": "hesitant",
+      "description": "Uncertain phrasing that includes qualifiers and softened claims."
+    },
+    {
+      "name": "apologetic",
+      "description": "Tone that expresses regret or acknowledges fault."
+    },
+    {
+      "name": "grateful",
+      "description": "Appreciative tone that expresses thanks warmly."
+    },
+    {
+      "name": "critical",
+      "description": "Evaluative tone that points out flaws or issues directly."
+    },
+    {
+      "name": "constructive",
+      "description": "Feedback-oriented tone that pairs criticism with helpful suggestions."
+    },
+    {
+      "name": "instructional",
+      "description": "Clear, step-by-step tone used for guides and how-tos."
+    },
+    {
+      "name": "informative",
+      "description": "Fact-focused tone meant to educate the reader clearly."
+    },
+    {
+      "name": "explanatory",
+      "description": "Tone that clarifies reasoning or breaks down complex ideas simply."
+    },
+    {
+      "name": "summarized",
+      "description": "Condensed version that captures only the key points."
+    },
+    {
+      "name": "expanded",
+      "description": "Lengthened version that adds context, examples, and detail."
+    },
+    {
+      "name": "simplified",
+      "description": "Easy-to-understand language stripped of complexity or jargon."
+    },
+    {
+      "name": "sophisticated",
+      "description": "Refined, elevated vocabulary and sentence structure."
+    },
+    {
+      "name": "colloquial",
+      "description": "Informal, regional, or everyday speech patterns."
+    },
+    {
+      "name": "regional_dialect",
+      "description": "Reflects the phrasing and vocabulary of a specific regional accent or dialect."
+    },
+    {
+      "name": "gen_z",
+      "description": "Trendy, internet-influenced slang and phrasing popular with younger generations."
+    },
+    {
+      "name": "corporate",
+      "description": "Buzzword-heavy, formal tone typical of corporate memos and reports."
+    },
+    {
+      "name": "bureaucratic",
+      "description": "Rigid, procedural tone typical of official forms and government documents."
+    },
+    {
+      "name": "military",
+      "description": "Terse, disciplined tone with clear directives, as used in military communication."
+    },
+    {
+      "name": "scientific",
+      "description": "Precise, evidence-based tone following scientific writing conventions."
+    },
+    {
+      "name": "medical",
+      "description": "Clinical, precise tone using appropriate medical terminology."
+    },
+    {
+      "name": "religious",
+      "description": "Reverent tone drawing on spiritual or scriptural language."
+    },
+    {
+      "name": "philosophical",
+      "description": "Reflective, abstract tone that explores deeper meaning or ideas."
+    },
+    {
+      "name": "historical",
+      "description": "Tone styled to evoke a particular past era's language and conventions."
+    },
+    {
+      "name": "futuristic",
+      "description": "Tone evoking advanced technology or speculative future settings."
+    },
+    {
+      "name": "fantasy",
+      "description": "Imaginative tone evoking magic, myth, or fantastical worlds."
+    },
+    {
+      "name": "horror",
+      "description": "Tense, eerie tone meant to unsettle or frighten the reader."
+    },
+    {
+      "name": "comedic_absurd",
+      "description": "Exaggerated, nonsensical humor for absurd comedic effect."
+    },
+    {
+      "name": "flirtatious",
+      "description": "Playfully charming tone with light romantic or teasing undertones."
+    },
+    {
+      "name": "seductive",
+      "description": "Alluring, sensual tone meant to entice or captivate."
+    },
+    {
+      "name": "aggressive",
+      "description": "Forceful, confrontational tone that pushes hard on a point."
+    },
+    {
+      "name": "passive",
+      "description": "Indirect, understated tone that avoids direct confrontation."
+    },
+    {
+      "name": "passive_aggressive",
+      "description": "Indirectly critical tone that masks frustration with polite phrasing."
+    },
+    {
+      "name": "condescending",
+      "description": "Tone that talks down to the reader, implying superiority."
+    },
+    {
+      "name": "respectful",
+      "description": "Tone that shows consideration and deference to the reader."
+    },
+    {
+      "name": "cold",
+      "description": "Detached, impersonal tone lacking warmth or emotion."
+    },
+    {
+      "name": "warm",
+      "description": "Affectionate, kind tone that feels personally caring."
+    },
+    {
+      "name": "curt",
+      "description": "Short, clipped tone bordering on rudeness due to brevity."
+    },
+    {
+      "name": "elaborate_formal",
+      "description": "Highly detailed, ceremonious tone used for formal announcements or invitations."
+    },
+    {
+      "name": "children_story",
+      "description": "Simple, whimsical tone styled for storytelling to young children."
+    },
+    {
+      "name": "business_pitch",
+      "description": "Confident, benefit-driven tone used to pitch ideas or products to stakeholders."
+    },
+    {
+      "name": "social_media",
+      "description": "Snappy, engaging tone optimized for platforms like Twitter/X or Instagram."
+    },
+    {
+      "name": "texting",
+      "description": "Abbreviated, informal tone typical of SMS or chat messages, with shorthand."
+    },
+    {
+      "name": "diary_entry",
+      "description": "Personal, reflective tone as if writing privately in a journal."
+    },
+    {
+      "name": "eulogy",
+      "description": "Solemn, honoring tone used to commemorate someone's life or legacy."
+    },
+    {
+      "name": "toast_speech",
+      "description": "Celebratory, warm tone suited for giving a toast or short speech."
+    },
+    {
+      "name": "debate",
+      "description": "Structured, argumentative tone that builds a case with logical points."
+    },
+    {
+      "name": "review_critique",
+      "description": "Evaluative tone assessing quality, strengths, and weaknesses of something."
+    },
+    {
+      "name": "storyboard_script",
+      "description": "Scene-descriptive tone used for scripts, screenplays, or storyboards."
+    },
+    {
+      "name": "customer_support",
+      "description": "Helpful, patient tone used to resolve customer issues professionally."
+    },
+    {
+      "name": "onboarding_friendly",
+      "description": "Welcoming, guiding tone used to introduce new users to a product or process."
+    },
+    {
+      "name": "legalistic_plain",
+      "description": "Simplified legal tone that keeps precision but avoids dense jargon."
+    },
+    {
+      "name": "poetic_minimal",
+      "description": "Sparse, evocative phrasing that conveys emotion with very few words."
+    }
+  ]
+}

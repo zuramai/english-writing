@@ -40,3 +40,11 @@ bun dev
 ```sh
 bun run build
 ```
+
+### Configure the LLM
+
+Copy `.env.example` to `.env` and set `OPENAI_ENDPOINT` (an OpenAI-compatible base URL) and `OPENAI_API_KEY`. In development the Vite dev server proxies `/api/llm/*` and adds the key server-side.
+
+### Deploy to Netlify
+
+The static site is built into `dist/`, and `netlify/functions/llm.mts` serves `/api/llm/chat/completions` in production so the key never reaches the browser. In the Netlify site settings, add the environment variables `OPENAI_ENDPOINT` and `OPENAI_API_KEY` (scope: Functions). Build settings come from `netlify.toml`.

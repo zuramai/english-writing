@@ -4,19 +4,6 @@ import Button from './Button.vue'
 import useLLM, { type FillInTheBlankResult } from '@/composables/llm'
 
 const input = ref('')
-const updateInput = (e: InputEvent) => {
-  const value = (e.target as HTMLTextAreaElement).value
-  input.value = value
-    .split(' ')
-    .map((i) => {
-      if (i == '_') {
-        return '________'
-      }
-      return i
-    })
-    .join(' ')
-}
-
 const { generateFillInTheBlank } = useLLM()
 
 const result: Ref<FillInTheBlankResult | null> = ref(null)
@@ -28,7 +15,7 @@ const submit = async () => {
   loading.value = true
   error.value = null
   try {
-    result.value = await generateFillInTheBlank(input.value)
+    result.value = await generateFillInTheBlank(input.value.replace(/_+/g, '________'))
   } catch (err) {
     error.value = err instanceof Error ? err.message : String(err)
   } finally {
@@ -43,8 +30,7 @@ const submit = async () => {
       placeholder="I want _______ to do"
       name="fill"
       id="fitb-textarea"
-      @input="updateInput"
-      :value="input"
+      v-model="input"
     ></textarea>
     <div class="flex justify-end">
       <Button type="primary" :disabled="loading" @click="submit">
@@ -59,10 +45,10 @@ const submit = async () => {
     <div v-else-if="result != null" class="mt-3 border-t pt-3">
       <p class="font-bold">Suggested text</p>
       <p class="pb-3">{{ result.suggestedText }}</p>
-      <p class="pb-3">Options:</p>
-      <ol class="list-decimal space-y-2 pl-5">
-        <li v-for="u in result.underscores" :key="u.wordPosition">
-          <template v-for="opt in u.options" :key="opt.word">
+      <ol class="space-y-3">
+        <li v-for="(u, i) in result.underscores" :key="i">
+          <p class="font-bold">Blank {{ i + 1 }}</p>
+          <template v-for="(opt, j) in u.options" :key="j">
             <span class="font-bold">{{ opt.word }}</span>
             <span class="text-gray-600"> — {{ opt.description }}</span>
             <br />

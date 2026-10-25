@@ -7,7 +7,6 @@ export interface FillInTheBlankOption {
 }
 
 export interface FillInTheBlankUnderscore {
-  wordPosition: number
   options: FillInTheBlankOption[]
 }
 
@@ -50,13 +49,13 @@ const useLLM = () => {
             content: [
               'Fill in the blanks in the sentences. Respond with the language of the input text.',
               'The user provides text that contains blanks marked with underscores (e.g. ________). Give me multiple options for each underscore.',
+              'Return exactly one entry in "underscores" per blank, in the order the blanks appear in the text.',
               'Respond with a JSON object matching exactly this shape:',
               JSON.stringify({
                 originalText: 'the input text unchanged',
                 suggestedText: 'the full sentence with the best word filling each blank',
                 underscores: [
                   {
-                    wordPosition: 0,
                     options: [{ word: 'a suggested word', description: 'why it fits' }],
                   },
                 ],

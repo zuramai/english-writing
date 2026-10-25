@@ -54,7 +54,7 @@ const submit = async () => {
         label="name"
         track-by="name"
         placeholder="Choose a style"
-        :multiple="true"
+        :multiple="false"
         :searchable="true"
         :show-labels="false"
         :close-on-select="true"

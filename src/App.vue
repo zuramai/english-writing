@@ -1,113 +1,65 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import Refine from './components/Refine.vue'
-import Thesaurus from './components/Thesaurus.vue'
 import FillInTheBlank from './components/FillInTheBlank.vue'
 
-const active = ref('fitb')
+type TabId = 'fitb' | 'refine' | 'thesaurus'
+
+const tabs: { id: TabId; label: string; description: string; disabled?: boolean }[] = [
+  {
+    id: 'fitb',
+    label: 'Fill in the blank',
+    description: 'Mark missing words with an underscore and get suggestions for each gap.',
+  },
+  {
+    id: 'refine',
+    label: 'Refine',
+    description: 'Rewrite your text in the style you need while keeping its meaning.',
+  },
+  { id: 'thesaurus', label: 'Thesaurus', description: '', disabled: true },
+]
+
+const STORAGE_KEY = 'english-grinding:tab'
+const stored = localStorage.getItem(STORAGE_KEY)
+const active = ref<TabId>(
+  tabs.find((t) => t.id === stored && !t.disabled)?.id ?? 'fitb',
+)
+watch(active, (id) => localStorage.setItem(STORAGE_KEY, id))
 </script>
 
 <template>
-  <div class="container px-3">
-    <header>
-      <h1 class="text-center text-3xl font-bold">English Grinding</h1>
-      <nav class="menu">
-        <ul>
-          <li>
-            <a href="#" @click="active = 'refine'" :class="active == 'refine' ? 'active' : ''"
-              >Refine</a
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:py-12">
+    <header class="flex flex-col items-center gap-4 text-center">
+      <h1 class="font-display text-4xl font-bold sm:text-5xl">English Grinding</h1>
+      <nav aria-label="Tools" class="w-full overflow-x-auto">
+        <ul class="mx-auto flex w-max gap-1 rounded-xl bg-white/70 p-1 shadow-sm">
+          <li v-for="tab in tabs" :key="tab.id">
+            <button
+              type="button"
+              class="rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+              :class="
+                active === tab.id
+                  ? 'bg-brand text-white shadow'
+                  : 'text-slate-600 enabled:hover:bg-white enabled:hover:text-slate-900'
+              "
+              :aria-current="active === tab.id ? 'page' : undefined"
+              :disabled="tab.disabled"
+              @click="active = tab.id"
             >
-          </li>
-          <li>
-            <a href="#" @click="active = 'fitb'" :class="active == 'fitb' ? 'active' : ''"
-              >Fill in the blank</a
-            >
-          </li>
-          <li>
-            <a href="#" @click="active = 'thesaurus'" :class="active == 'thesaurus' ? 'active' : ''"
-              >Thesaurus</a
-            >
+              {{ tab.label }}
+              <span v-if="tab.disabled" class="ml-1 text-xs">(soon)</span>
+            </button>
           </li>
         </ul>
       </nav>
+      <p class="text-sm text-slate-600">{{ tabs.find((t) => t.id === active)?.description }}</p>
     </header>
-    <div class="square">
-      <Refine v-if="active == 'refine'"></Refine>
-      <FillInTheBlank v-else-if="active == 'fitb'"></FillInTheBlank>
-      <Thesaurus v-else-if="active == 'thesaurus'"></Thesaurus>
-    </div>
+
+    <main>
+      <KeepAlive>
+        <FillInTheBlank v-if="active === 'fitb'" />
+        <Refine v-else-if="active === 'refine'" />
+      </KeepAlive>
+    </main>
   </div>
 </template>
-
-<style>
-:root {
-  --link-color: #6181ff;
-}
-* {
-  font-family: 'Cormorant Garamond', serif;
-}
-body {
-  background-color: #e6ebff;
-}
-h1 {
-  margin-bottom: 0.5rem;
-}
-header {
-  margin-bottom: 1rem;
-}
-#app {
-  display: flex;
-  justify-content: center;
-  min-height: 100vh;
-}
-.text-center {
-  text-align: center;
-}
-.container {
-  width: clamp(768px, 80%, 1280px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.square {
-  width: 100%;
-  min-height: 200px;
-  background-color: white;
-  border-radius: 1rem;
-  padding: 0.9rem;
-  border: 1px solid #ddd;
-  box-shadow: 0 5px 20px #7e8b958a;
-}
-.menu ul {
-  justify-content: center;
-  display: flex;
-  list-style: none;
-  padding-left: 0;
-  gap: 2rem;
-}
-a {
-  color: #222;
-  transition: all 0.3s;
-  text-decoration: none;
-}
-a:hover {
-  color: var(--link-color);
-}
-a.active {
-  color: var(--link-color);
-  font-weight: bold;
-}
-.main-textarea {
-  resize: none;
-  border: none;
-  border-radius: 0.8rem;
-  width: 100%;
-  height: 100%;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.2rem;
-}
-.main-textarea:focus {
-  border: none;
-  outline: none;
-}
-</style>

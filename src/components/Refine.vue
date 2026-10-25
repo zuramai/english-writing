@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ref, type Ref } from 'vue'
+import { computed, ref } from 'vue'
 import VueMultiselect from 'vue-multiselect'
 import 'vue-multiselect/dist/vue-multiselect.css'
 import Button from './Button.vue'
+import CopyButton from './CopyButton.vue'
 import useLLM, { type RefineResult } from '@/composables/llm'
+import { isSubmitShortcut, modKeyLabel } from '@/composables/shortcut'
 import textStyles from '@/data/text-style.json'
 
 interface TextStyle {
@@ -12,18 +14,25 @@ interface TextStyle {
 }
 
 const styles = textStyles.categories as TextStyle[]
-
-const input = ref('')
-const style = ref<TextStyle | null>(null)
+const EXAMPLE = 'i cant come tomorrow sorry'
 
 const { refine } = useLLM()
 
-const result: Ref<RefineResult | null> = ref(null)
+const input = ref('')
+const style = ref<TextStyle | null>(null)
+const result = ref<RefineResult | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
 
+const canSubmit = computed(() => !!input.value.trim() && !!style.value && !loading.value)
+const hint = computed(() => {
+  if (!input.value.trim()) return 'Write some text to refine'
+  if (!style.value) return 'Choose a style'
+  return `${input.value.trim().split(/\s+/).length} words`
+})
+
 const submit = async () => {
-  if (!input.value || !style.value || loading.value) return
+  if (!canSubmit.value || !style.value) return
   loading.value = true
   error.value = null
   try {
@@ -34,55 +43,98 @@ const submit = async () => {
     loading.value = false
   }
 }
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (!isSubmitShortcut(e)) return
+  e.preventDefault()
+  submit()
+}
 </script>
 <template>
-  <div class="flex h-full flex-col gap-3">
-    <textarea
-      v-model="input"
-      class="main-textarea grow"
-      placeholder="Write the text you want to refine..."
-      name="refine"
-      id="refine-textarea"
-    ></textarea>
+  <section class="flex flex-col gap-4">
+    <div class="panel">
+      <label for="refine-textarea" class="sr-only">Text to refine</label>
+      <textarea
+        id="refine-textarea"
+        v-model="input"
+        class="main-textarea"
+        rows="4"
+        placeholder="Write the text you want to refine…"
+        @keydown="onKeydown"
+      ></textarea>
 
-    <hr class="text-gray-300" />
+      <div class="action-bar">
+        <div class="w-full min-w-0 sm:w-auto sm:flex-1">
+          <VueMultiselect
+            v-model="style"
+            :options="styles"
+            label="name"
+            track-by="name"
+            placeholder="Choose a style"
+            :multiple="false"
+            :searchable="true"
+            :show-labels="false"
+            :close-on-select="true"
+            :allow-empty="true"
+          >
+            <template #option="{ option }">
+              <span class="font-semibold">{{ option.name }}</span>
+              <span class="block text-sm opacity-80">{{ option.description }}</span>
+            </template>
+            <template #singleLabel="{ option }">{{ option.name }}</template>
+          </VueMultiselect>
+        </div>
+        <div class="flex w-full items-center justify-between gap-2 sm:w-auto">
+          <span class="text-sm text-slate-500 sm:hidden">{{ hint }}</span>
+          <div class="flex items-center gap-2">
+            <Button v-if="input" variant="ghost" :disabled="loading" @click="input = ''">Clear</Button>
+            <Button variant="primary" :loading="loading" :disabled="!canSubmit" @click="submit">
+              Refine
+              <kbd>{{ modKeyLabel }}↵</kbd>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <p class="mt-2 hidden text-sm text-slate-500 sm:block">
+        <template v-if="style">{{ style.description }}</template>
+        <template v-else>{{ hint }}</template>
+      </p>
+    </div>
 
-    <div class="flex gap-2">
-      <VueMultiselect
-        v-model="style"
-        :options="styles"
-        label="name"
-        track-by="name"
-        placeholder="Choose a style"
-        :multiple="false"
-        :searchable="true"
-        :show-labels="false"
-        :close-on-select="true"
-        :allow-empty="true"
-      >
-        <template #option="{ option }">
-          <span class="font-bold">{{ option.name }}</span>
-          <span class="text-gray-600"> — {{ option.description }}</span>
-        </template>
-        <template #singleLabel="{ option }">{{ option.name }}</template>
-      </VueMultiselect>
-
-      <div class="flex justify-end">
-        <Button type="primary" :disabled="loading || !style" @click="submit">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <path fill="currentColor" d="M2.01 21L23 12L2.01 3L2 10l15 2l-15 2z" />
-          </svg>
-        </Button>
+    <div v-if="loading" class="flex flex-col gap-3" aria-label="Loading rewrites">
+      <div v-for="n in 3" :key="n" class="skeleton space-y-3">
+        <div class="skeleton-line w-1/5"></div>
+        <div class="skeleton-line w-full"></div>
+        <div class="skeleton-line w-3/4"></div>
       </div>
     </div>
 
-    <p v-if="loading" class="py-2 text-gray-500">Refining...</p>
-    <p v-else-if="error" class="py-2 text-red-500">{{ error }}</p>
-    <ol v-else-if="result != null" class="mt-3 list-decimal space-y-3 border-t pl-5 pt-3">
-      <li v-for="(opt, i) in result.options" :key="i">
-        <p class="pb-1">{{ opt.text }}</p>
-        <p class="text-gray-600">{{ opt.explanation }}</p>
+    <div v-else-if="error" role="alert" class="alert">
+      <span>{{ error }}</span>
+      <Button variant="secondary" @click="submit">Try again</Button>
+    </div>
+
+    <ol v-else-if="result" class="flex flex-col gap-3" aria-live="polite">
+      <li v-for="(opt, i) in result.options" :key="i" class="panel">
+        <div class="flex items-center justify-between gap-3">
+          <span class="section-label">Option {{ i + 1 }}</span>
+          <div class="flex items-center gap-1">
+            <Button variant="ghost" title="Replace your text with this option" @click="input = opt.text">
+              Use
+            </Button>
+            <CopyButton :text="opt.text" />
+          </div>
+        </div>
+        <p class="mt-2 font-display text-xl leading-relaxed">{{ opt.text }}</p>
+        <p class="mt-2 text-sm text-slate-600">{{ opt.explanation }}</p>
       </li>
     </ol>
-  </div>
+
+    <div v-else class="panel border-dashed text-center text-sm text-slate-500">
+      <p>Paste a message, pick a style, and get 3–5 rewrites to choose from.</p>
+      <Button variant="ghost" class="mt-2" @click="input = EXAMPLE">
+        Try an example
+      </Button>
+    </div>
+  </section>
 </template>

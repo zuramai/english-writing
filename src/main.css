@@ -1,1 +1,61 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --color-brand: #6181ff;
+  --color-brand-dark: #4a67e0;
+  --color-brand-soft: #e6ebff;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-brand-soft text-slate-800 antialiased;
+    background-image: radial-gradient(circle at top, #f5f7ff 0%, var(--color-brand-soft) 60%);
+  }
+  kbd {
+    @apply rounded border border-current/30 px-1 font-sans text-xs opacity-80;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5;
+  }
+  .main-textarea {
+    @apply w-full resize-y rounded-lg font-display text-xl leading-relaxed placeholder:text-slate-400 focus:outline-none;
+    min-height: 6rem;
+  }
+  .action-bar {
+    @apply mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3;
+  }
+  .section-label {
+    @apply text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  .alert {
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-2xl border border-slate-200 bg-white/70 p-5;
+  }
+  .skeleton-line {
+    @apply h-3 rounded bg-slate-200;
+  }
+}
+
+/* vue-multiselect theming */
+.multiselect__tags {
+  @apply rounded-lg border-slate-300;
+}
+.multiselect--active .multiselect__tags {
+  @apply border-brand;
+}
+.multiselect__option {
+  @apply whitespace-normal;
+}
+.multiselect__option--highlight,
+.multiselect__option--highlight::after {
+  @apply bg-brand;
+}
+.multiselect__option--selected.multiselect__option--highlight {
+  @apply bg-brand-dark;
+}

@@ -1,6 +1,6 @@
 const OPENAI_ENDPOINT = import.meta.env.VITE_OPENAI_ENDPOINT
 const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY
-const LLM_MODEL = 'stealth/ox-alpha'
+const LLM_MODEL = 'deepseek/deepseek-v4.1-flash-1017'
 
 export interface FillInTheBlankOption {
   word: string

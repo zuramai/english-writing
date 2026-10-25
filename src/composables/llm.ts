@@ -1,5 +1,6 @@
+import { LLM_MODEL } from './llm-model'
+
 const CHAT_COMPLETIONS_URL = '/api/llm/chat/completions'
-const LLM_MODEL = 'deepseek/deepseek-v4.1-flash-1017'
 
 export interface FillInTheBlankOption {
   word: string

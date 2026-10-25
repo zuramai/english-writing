@@ -1,5 +1,4 @@
-const OPENAI_ENDPOINT = import.meta.env.VITE_OPENAI_ENDPOINT
-const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY
+const CHAT_COMPLETIONS_URL = '/api/llm/chat/completions'
 const LLM_MODEL = 'deepseek/deepseek-v4.1-flash-1017'
 
 export interface FillInTheBlankOption {
@@ -27,29 +26,20 @@ export interface RefineResult {
   options: RefineOption[]
 }
 
-const chatCompletionsUrl = () => {
-  if (!OPENAI_ENDPOINT) {
-    throw new Error('OPENAI_ENDPOINT is not configured')
+const failedRequestError = async (response: Response) => {
+  if (response.status === 404) {
+    return new Error(
+      'LLM proxy not configured: set OPENAI_ENDPOINT and OPENAI_API_KEY in .env and restart the dev server',
+    )
   }
-  const base = OPENAI_ENDPOINT.replace(/\/+$/, '')
-  if (base.endsWith('/chat/completions')) {
-    return base
-  }
-  return `${base}/chat/completions`
+  return new Error(`LLM request failed: ${response.status} ${await response.text()}`)
 }
 
 const useLLM = () => {
   const generateFillInTheBlank = async (text: string): Promise<FillInTheBlankResult> => {
-    if (!OPENAI_API_KEY) {
-      throw new Error('OPENAI_API_KEY is not configured')
-    }
-
-    const response = await fetch(chatCompletionsUrl(), {
+    const response = await fetch(CHAT_COMPLETIONS_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${OPENAI_API_KEY}`,
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: LLM_MODEL,
         temperature: 0.7,
@@ -79,7 +69,7 @@ const useLLM = () => {
     })
 
     if (!response.ok) {
-      throw new Error(`LLM request failed: ${response.status} ${await response.text()}`)
+      throw await failedRequestError(response)
     }
 
     const data = await response.json()
@@ -96,16 +86,9 @@ const useLLM = () => {
     styleName: string,
     styleDescription: string,
   ): Promise<RefineResult> => {
-    if (!OPENAI_API_KEY) {
-      throw new Error('OPENAI_API_KEY is not configured')
-    }
-
-    const response = await fetch(chatCompletionsUrl(), {
+    const response = await fetch(CHAT_COMPLETIONS_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${OPENAI_API_KEY}`,
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: LLM_MODEL,
         temperature: 0.8,
@@ -144,7 +127,7 @@ const useLLM = () => {
     })
 
     if (!response.ok) {
-      throw new Error(`LLM request failed: ${response.status} ${await response.text()}`)
+      throw await failedRequestError(response)
     }
 
     const data = await response.json()
